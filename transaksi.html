@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - Coffee Haven</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(180deg, #3e2723, #5d4037, #8d6e63);
+      color: #fff3e0;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: rgba(30, 20, 15, 0.9);
+      text-align: center;
+      padding: 25px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ffe0b2;
+      font-size: 28px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: #fff3e0;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #d7b899;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 50px auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 35px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #d7b899;
+      padding-bottom: 10px;
+      color: #ffe0b2;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fbe9e7;
+      margin-bottom: 25px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(60, 40, 30, 0.8);
+      color: #d7b899;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+      background-color: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.1em;
+      margin-top: 20px;
+    }
+
+    .btn-konfirmasi {
+      display: block;
+      margin: 25px auto 0;
+      background-color: #d7b899;
+      color: #2e1b0e;
+      padding: 12px 30px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-konfirmasi:hover {
+      background-color: #b08b5b;
+      transform: scale(1.05);
+    }
+
+    .kategori {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin: 25px 0 10px;
+      color: #ffe0b2;
+    }
+
+    footer {
+      background-color: rgba(30, 20, 15, 0.9);
+      text-align: center;
+      padding: 20px;
+      color: #fff3e0;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☕ Transaksi Coffee Haven</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="rating-menu.html">Ulasan</a>
+      <a href="lihat-transaksi.html">Lihat Transaksi</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Pesan Minuman & Camilan Favoritmu</h2>
+
+    <!-- Menu Kopi -->
+    <div class="kategori">Kopi Spesial</div>
+    <table id="tabelKopi">
+      <thead>
+        <tr>
+          <th>Menu</th>
+          <th>Harga</th>
+          <th>Jumlah</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Espresso Single Shot</td>
+          <td data-harga="15000">Rp 15.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Americano</td>
+          <td data-harga="18000">Rp 18.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Cappuccino</td>
+          <td data-harga="22000">Rp 22.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Latte Art Coffee</td>
+          <td data-harga="24000">Rp 24.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Mocha Caramel</td>
+          <td data-harga="26000">Rp 26.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Cold Brew</td>
+          <td data-harga="25000">Rp 25.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Menu Non-Kopi -->
+    <div class="kategori">Minuman Non-Kopi</div>
+    <table id="tabelNonKopi">
+      <thead>
+        <tr>
+          <th>Menu</th>
+          <th>Harga</th>
+          <th>Jumlah</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Matcha Latte</td>
+          <td data-harga="23000">Rp 23.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Chocolate Hazelnut</td>
+          <td data-harga="24000">Rp 24.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Red Velvet Latte</td>
+          <td data-harga="22000">Rp 22.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        
+        <tr>
+          <td>Vanilla Milkshake</td>
+          <td data-harga="20000">Rp 20.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Lemon Tea</td>
+          <td data-harga="15000">Rp 15.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Mango Yakult</td>
+          <td data-harga="25000">Rp 25.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Menu Camilan -->
+    <div class="kategori">Camilan & Dessert</div>
+    <table id="tabelCamilan">
+      <thead>
+        <tr>
+          <th>Menu</th>
+          <th>Harga</th>
+          <th>Jumlah</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Croissant Mentega</td>
+          <td data-harga="15000">Rp 15.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Brownies Coklat</td>
+          <td data-harga="18000">Rp 18.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Cinnamon Roll</td>
+          <td data-harga="17000">Rp 17.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Cheesecake Vanilla</td>
+          <td data-harga="20000">Rp 20.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Baked Alaska</td>
+          <td data-harga="35000">Rp 35.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+        <tr>
+          <td>Waffle</td>
+          <td data-harga="15000">Rp 15.000</td>
+          <td><input type="number" min="0" value="0" onchange="hitungTotal()"></td>
+          <td class="subtotal">Rp 0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="total" id="totalHarga">Total: Rp 0</p>
+
+    <button class="btn-konfirmasi" onclick="konfirmasiPesanan()">Konfirmasi Pesanan</button>
+  </main>
+
+  <footer>
+    <p>© 2025 Coffee Haven | Nikmati Kehangatan Dalam Setiap Seduhan</p>
+  </footer>
+
+  <script>
+    function hitungTotal() {
+      let total = 0;
+      const rows = document.querySelectorAll("table tbody tr");
+
+      rows.forEach(row => {
+        const harga = parseInt(row.querySelector("td[data-harga]").getAttribute("data-harga"));
+        const jumlah = parseInt(row.querySelector("input").value) || 0;
+        const subtotal = harga * jumlah;
+        row.querySelector(".subtotal").textContent = "Rp " + subtotal.toLocaleString();
+        total += subtotal;
+      });
+
+      document.getElementById("totalHarga").textContent = "Total: Rp " + total.toLocaleString();
+    }
+
+    function konfirmasiPesanan() {
+      const rows = document.querySelectorAll("table tbody tr");
+      let total = 0;
+      let items = [];
+
+      rows.forEach(row => {
+        const namaMenu = row.children[0].textContent;
+        const harga = parseInt(row.querySelector("td[data-harga]").getAttribute("data-harga"));
+        const jumlah = parseInt(row.querySelector("input").value) || 0;
+        const subtotal = harga * jumlah;
+
+        if (jumlah > 0) {
+          items.push({ nama: namaMenu, jumlah, subtotal });
+          total += subtotal;
+        }
+      });
+
+      if (total === 0) {
+        alert("Silakan pilih minimal 1 item sebelum konfirmasi.");
+        return;
+      }
+
+      const tanggal = new Date().toLocaleString();
+      const transaksiLama = JSON.parse(sessionStorage.getItem("transaksi")) || [];
+      transaksiLama.push({ tanggal, items, total });
+      sessionStorage.setItem("transaksi", JSON.stringify(transaksiLama));
+
+      alert("✅ Pesanan berhasil dikonfirmasi! Silakan cek di halaman Lihat Transaksi.");
+      rows.forEach(row => row.querySelector("input").value = 0);
+      hitungTotal();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Coffee Haven</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <header class="dashboard-header">
+    <h1>Coffee Haven Admin Dashboard</h1>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="menu.html">Menu</a>
+      <a href="lihat-rating.html">Lihat Rating</a>
+      <button onclick="logout()" class="btn logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-content">
+    <section class="welcome">
+      <h2>Selamat Datang di Dashboard Coffee Haven</h2>
+      <p>Kelola menu, pantau rating pelanggan, dan nikmati secangkir kopi sambil bekerja ☕</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>Total Menu</h3>
+        <p>18</p>
+      </div>
+      <div class="stat-card">
+        <h3>Rating Rata-Rata</h3>
+        <p>4.8 ★</p>
+      </div>
+      <div class="stat-card">
+        <h3>Transaksi Hari Ini</h3>
+        <p>36</p>
+      </div>
+      <div class="stat-card">
+        <h3>Pelanggan Aktif</h3>
+        <p>50</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Coffee Haven | Dibuat dengan hati dan aroma kopi hangat</p>
+  </footer>
+
+  <script>
+    function logout() {
+      alert("Anda telah logout dari Coffee Haven!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
