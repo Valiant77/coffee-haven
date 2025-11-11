@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struk Pemesanan - Coffee Haven</title>
+  <style>
+    body {
+      font-family: "Courier New", monospace;
+      background-color: #fff;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .struk-container {
+      width: 300px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px dashed #000;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 5px;
+    }
+
+    .info {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 5px;
+      border-bottom: 1px dashed #000;
+      padding-bottom: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 3px 0;
+    }
+
+    td:nth-child(2), td:nth-child(3) {
+      text-align: right;
+    }
+
+    .total {
+      border-top: 1px solid #000;
+      margin-top: 10px;
+      padding-top: 5px;
+      font-weight: bold;
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .thanks {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 12px;
+      border-top: 1px dashed #000;
+      padding-top: 10px;
+    }
+
+    @media print {
+      body {
+        background: none;
+      }
+      .no-print {
+        display: none;
+      }
+      .struk-container {
+        border: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="struk-container">
+    <h2>☕ Coffee Haven</h2>
+    <div class="info">
+      <p>Jl. Aroma Kopi No. 12, Bandung</p>
+      <p id="tanggal"></p>
+    </div>
+
+    <table id="tabelStruk">
+      <thead>
+        <tr>
+          <th>Menu</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- data akan dimasukkan via JS -->
+      </tbody>
+    </table>
+
+    <p class="total" id="totalHarga"></p>
+
+    <div class="thanks">
+      <p>Terima kasih atas kunjungan Anda!</p>
+      <p>Selamat menikmati ☕</p>
+    </div>
+  </div>
+
+  <div class="no-print" style="text-align:center; margin-top:10px;">
+    <button onclick="window.print()" style="padding:8px 20px; border:none; background:#4e342e; color:#fff; border-radius:5px; cursor:pointer;">🖨️ Cetak Struk</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const transaksi = JSON.parse(sessionStorage.getItem("transaksi")) || [];
+      const index = sessionStorage.getItem("strukIndex");
+
+      // Jika user belum memilih transaksi tertentu, ambil transaksi terakhir
+      const data = index !== null ? transaksi[index] : transaksi[transaksi.length - 1];
+
+      if (!data) {
+        document.body.innerHTML = "<h3 style='text-align:center; margin-top:50px;'>Tidak ada data transaksi ditemukan.</h3>";
+        return;
+      }
+
+      // Tampilkan tanggal transaksi
+      document.getElementById("tanggal").textContent = "Tanggal: " + data.tanggal;
+
+      // Tampilkan item pesanan
+      const tbody = document.querySelector("#tabelStruk tbody");
+      tbody.innerHTML = data.items
+        .map(item => `
+          <tr>
+            <td>${item.nama}</td>
+            <td>${item.jumlah}</td>
+            <td>Rp ${item.subtotal.toLocaleString()}</td>
+          </tr>
+        `)
+        .join("");
+
+      // Tampilkan total harga
+      document.getElementById("totalHarga").textContent = "Total: Rp " + data.total.toLocaleString();
+    });
+  </script>
+</body>
+</html>

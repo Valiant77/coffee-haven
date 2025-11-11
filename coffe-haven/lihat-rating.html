@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lihat Rating - Coffee Shop Lezat</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .rating-item {
+      background-color: #2a2a2a;
+      color: #f0f0f0;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .rating-buttons button {
+      margin-left: 5px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .edit-btn { background-color: #6fa15c; color: #fff; }
+    .delete-btn { background-color: #d9534f; color: #fff; }
+    .edit-btn:hover { background-color: #5b894b; }
+    .delete-btn:hover { background-color: #c9302c; }
+
+    .stars { color: #FFD700; font-size: 1.2em; margin-right: 5px; }
+
+    header {
+      background-color: #1b1b1b;
+      padding: 1.2em 0;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      border-bottom: 2px solid #c9a227;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 2em;
+      color: #f0f0f0;
+      margin-bottom: 5px;
+    }
+
+    nav a {
+      color: #cfcfcf;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #c9a227;
+      text-shadow: 0 0 5px rgba(201,162,39,0.6);
+    }
+
+    footer {
+      background-color: #1b1b1b;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9em;
+      color: #cfcfcf;
+      border-top: 2px solid #c9a227;
+      margin-top: 50px;
+    }
+
+    /* ✨ Style untuk popup dialog (posisi tengah + warna senada tema) */
+    dialog {
+      background-color: #2a2a2a;
+      color: #f0f0f0;
+      border: 2px solid #c9a227;
+      border-radius: 12px;
+      padding: 25px 30px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%); /* agar selalu di tengah */
+      animation: fadeIn 0.3s ease;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    dialog label {
+      font-weight: bold;
+      color: #cfcfcf;
+    }
+
+    dialog select, dialog input {
+      width: 80%;
+      padding: 6px;
+      margin-top: 6px;
+      background-color: #1e1e1e;
+      color: #f0f0f0;
+      border: 1px solid #c9a227;
+      border-radius: 6px;
+    }
+
+    dialog button {
+      margin: 10px 8px 0 8px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #saveBtn { background-color: #6fa15c; color: #fff; }
+    #cancelBtn { background-color: #d9534f; color: #fff; }
+    #saveBtn:hover { background-color: #5b894b; }
+    #cancelBtn:hover { background-color: #c9302c; }
+
+    /* ✨ Animasi lembut saat dialog muncul */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -45%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lihat Rating Menu Coffee Shop</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="rating-menu.html">Beri Rating</a>
+    </nav>
+  </header>
+
+  <section id="ratingDisplay" style="max-width:900px; margin:40px auto; padding:0 20px;"></section>
+
+  <footer>
+    <p>© 2025 Coffee Shop Lezat</p>
+  </footer>
+
+  <script>
+    const ratingDisplay = document.getElementById('ratingDisplay');
+    let storedRatings = JSON.parse(sessionStorage.getItem('ratings')) || [];
+
+    // Daftar menu sesuai menu.html
+    const menuList = [
+      "Espresso Single Shot",
+      "Americano",
+      "Cappuccino",
+      "Latte Art Coffee",
+      "Mocha Caramel",
+      "Cold Brew",
+      "Macha Latte",
+      "Chocolate Hazelnut",
+      "Red Velvet Latte",
+      "Lemon Tea",
+      "Vanilla Milkshake",
+      "Mango Yakult",
+      "Croissant Mentega",
+      "Brownies Coklat",
+      "Cinnamon Roll",
+      "Cheesecake Vanilla",
+      "Baked Alaska",
+      "Waffle"
+    ];
+
+    // Ambil data rating baru jika dikirim lewat URL
+    const params = new URLSearchParams(window.location.search);
+    const dataParam = params.get('data');
+    if (dataParam) {
+      try {
+        const newRatings = JSON.parse(decodeURIComponent(dataParam));
+        storedRatings = storedRatings.concat(newRatings);
+        sessionStorage.setItem('ratings', JSON.stringify(storedRatings));
+      } catch (err) {
+        console.error('Kesalahan membaca data baru:', err);
+      }
+    }
+
+    function renderRatings() {
+      if (storedRatings.length === 0) {
+        ratingDisplay.innerHTML = '<p style="color:#cfcfcf;">Belum ada rating yang diberikan. ☕</p>';
+        return;
+      }
+
+      ratingDisplay.innerHTML = '';
+      storedRatings.forEach((r, index) => {
+        const div = document.createElement('div');
+        div.className = 'rating-item';
+
+        let stars = '';
+        for (let i = 0; i < r.rating; i++) stars += '⭐';
+
+        div.innerHTML = `
+          <span><span class="stars">${stars}</span>(${r.rating}/5) ${r.menu}</span>
+          <span class="rating-buttons">
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Hapus</button>
+          </span>
+        `;
+
+        div.querySelector('.edit-btn').addEventListener('click', () => editRating(index));
+        div.querySelector('.delete-btn').addEventListener('click', () => deleteRating(index));
+        ratingDisplay.appendChild(div);
+      });
+    }
+
+    function deleteRating(index) {
+      if (confirm(`Hapus rating untuk "${storedRatings[index].menu}"?`)) {
+        storedRatings.splice(index, 1);
+        sessionStorage.setItem('ratings', JSON.stringify(storedRatings));
+        renderRatings();
+      }
+    }
+
+    function editRating(index) {
+      const current = storedRatings[index];
+
+      // Buat dropdown pilihan menu
+      const menuOptions = menuList.map(menu => 
+        `<option value="${menu}" ${menu === current.menu ? 'selected' : ''}>${menu}</option>`
+      ).join("");
+
+      const menuSelect = document.createElement("div");
+      menuSelect.innerHTML = `
+        <label>Pilih menu baru:</label><br>
+        <select id="menuSelect">${menuOptions}</select><br><br>
+        <label>Masukkan rating baru (1-5):</label><br>
+        <input type="number" id="ratingInput" min="1" max="5" value="${current.rating}"><br><br>
+        <button id="saveBtn">Simpan</button>
+        <button id="cancelBtn">Batal</button>
+      `;
+
+      const dialog = document.createElement("dialog");
+      dialog.appendChild(menuSelect);
+      document.body.appendChild(dialog);
+      dialog.showModal();
+
+      menuSelect.querySelector("#saveBtn").addEventListener("click", () => {
+        const newMenu = menuSelect.querySelector("#menuSelect").value;
+        const newRating = parseInt(menuSelect.querySelector("#ratingInput").value);
+
+        if (isNaN(newRating) || newRating < 1 || newRating > 5) {
+          alert("Rating tidak valid! Masukkan angka antara 1 hingga 5.");
+          return;
+        }
+
+        storedRatings[index].menu = newMenu;
+        storedRatings[index].rating = newRating;
+        sessionStorage.setItem("ratings", JSON.stringify(storedRatings));
+        dialog.close();
+        renderRatings();
+      });
+
+      menuSelect.querySelector("#cancelBtn").addEventListener("click", () => dialog.close());
+    }
+
+    renderRatings();
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Coffee Haven</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #3e2723, #5d4037, #8d6e63);
+      color: #fff3e0;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: rgba(30, 20, 15, 0.9);
+      text-align: center;
+      padding: 25px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    header h1 {
+      color: #ffe0b2;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: #fff3e0;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #d7b899;
+    }
+
+    .menu-container {
+      max-width: 1000px;
+      margin: 60px auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-container h2 {
+      color: #ffe0b2;
+      text-align: center;
+      margin: 40px 0 25px 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+    }
+
+    /* === Layout Grid 3 Kolom === */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-item {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    .menu-item:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-5px);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .menu-item h3 {
+      margin: 5px 0;
+      color: #fff8e1;
+      font-size: 18px;
+    }
+
+    .menu-item p {
+      margin: 0;
+      color: #d7ccc8;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: rgba(30, 20, 15, 0.9);
+      text-align: center;
+      padding: 20px;
+      color: #fff3e0;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Menu Coffee Haven ☕</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="rating-menu.html">Ulasan</a>
+      <a href="transaksi.html">Transaksi</a>
+    </nav>
+  </header>
+
+  <main class="menu-container">
+    <!-- Bagian Kopi -->
+    <section id="menu-kopi">
+      <h2>☕ Pilihan Kopi Spesial</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="../images/single-espresso.jpg" alt="Espresso Single Hot">
+          <h3>Espresso Single Shot</h3>
+          <p>Rp 15.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/pngtree-classic-americano-coffee-image_16755108.jpg" alt="Americano">
+          <h3>Americano</h3>
+          <p>Rp 18.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/20976_w1024h768c1cx2624cy1749.jpg" alt="Cappuccino">
+          <h3>Cappuccino</h3>
+          <p>Rp 22.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/coffee-latte-art_977958-12866.avif" alt="Latte Art Coffee">
+          <h3>Latte Art Coffee</h3>
+          <p>Rp 24.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/OIP (1).webp" alt="Mocha Caramel">
+          <h3>Mocha Caramel</h3>
+          <p>Rp 26.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/istockphoto-1175952705-170667a.jpg" alt="Cold Brew">
+          <h3>Cold Brew</h3>
+          <p>Rp 25.000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Non-Kopi -->
+    <section id="menu-nonkopi">
+      <h2>🍵 Minuman Non-Kopi</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="../images/R.jpeg" alt="Matcha Latte">
+          <h3>Matcha Latte</h3>
+          <p>Rp 23.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/istockphoto-1705942712-612x612.jpg" alt="Chocolate Hazelnut">
+          <h3>Chocolate Hazelnut</h3>
+          <p>Rp 24.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/OIP (3).webp" alt="Red Velvet Latte">
+          <h3>Red Velvet Latte</h3>
+          <p>Rp 22.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/imgonline-com-ua-Mirror-Uo27aFPHXBqJ.jpg" alt="Lemon Tea">
+          <h3>Lemon Tea</h3>
+          <p>Rp 15.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/milkshake-glass-720x720.jpg" alt="Vanilla Milkshake">
+          <h3>Vanilla Milkshake</h3>
+          <p>Rp 20.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/Mango-Yakult.jpg" alt="Mango Yakult">
+          <h3>Mango Yakult</h3>
+          <p>Rp 25.000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Camilan -->
+    <section id="menu-camilan">
+      <h2>🍰 Camilan & Dessert</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="../images/delicious-crispy-croissant-generative-ai-photo.jpg" alt="Croissant Mentega">
+          <h3>Croissant Mentega</h3>
+          <p>Rp 15.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/R (1).jpeg" alt="Brownies Coklat">
+          <h3>Brownies Coklat</h3>
+          <p>Rp 18.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/cinnamon-roll-cinnamon-bun-with-icing-top_1108314-20719.avif" alt="Cinnamon Roll">
+          <h3>Cinnamon Roll</h3>
+          <p>Rp 17.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/OIP (4).webp" alt="Cheesecake Vanilla">
+          <h3>Cheesecake Vanilla</h3>
+          <p>Rp 20.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/OIP (5).webp" alt="Baked Alaska">
+          <h3>Baked Alaska</h3>
+          <p>Rp 35.000</p>
+        </div>
+        <div class="menu-item">
+          <img src="../images/Belgian-Waffles-3.jpg" alt="waffle">
+          <h3>waffle</h3>
+          <p>Rp 15.000</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Coffee Haven</p>
+  </footer>
+</body>
+</html>
